@@ -15,6 +15,17 @@ async function probe(url) {
 try {
   if (!base) requireConfig();
   const site = await probe(base);
+  if (!site) {
+    // Say what is at this address and at the likeliest correct ones
+    await probe(`${base}e`);
+    for (const url of [`${base}/`, `${base}/?rest_route=/`, `${base}/wp-login.php`, `${base}e/`, `${base}e/wp-login.php`]) {
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+        const html = await res.text();
+        console.log(`${url} -> ${res.status}${res.redirected ? ` (moved to ${res.url})` : ''}, WordPress signs: ${/wp-content|wp-includes|"namespaces"/.test(html)}, API link: ${html.match(/rel=["']https:\/\/api\.w\.org\/["'] href=["']([^"']+)/)?.[1] ?? 'none'}`);
+      } catch (e) { console.log(`${url} -> ${e.cause?.code ?? e.message}`); }
+    }
+  }
   if (!site) throw new Error(`WP_URL (${base}) does not open a WordPress API. Use the address before /wp-admin.`);
   if (!site.authentication?.['application-passwords']) console.log('::warning::WordPress does not list Application Passwords; a security plugin may have turned them off.');
   requireConfig();
