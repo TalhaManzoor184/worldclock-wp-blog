@@ -9,6 +9,7 @@
     "preview": "node src/publish.js --preview",
     "check": "node src/check.js",
     "publish-post": "node src/publish.js",
+    "publish-drafts": "node src/publish-drafts.js",
     "facts": "node scripts/facts.js"
   },
   "engines": {

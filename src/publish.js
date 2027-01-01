@@ -5,6 +5,7 @@
 import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import { loadPosts, loadPublished, problems, toHtml } from './posts.js';
 import { renderImage } from './image.js';
+import { openPublic } from './public.js';
 import { findBySlug, requireConfig, termId, wp } from './wordpress.js';
 
 const image = p => renderImage({ headline: p.image_headline, subline: p.image_subline, category: p.category });
@@ -50,6 +51,7 @@ async function main() {
   }
   done.push({ slug: p.slug, id: post.id, url: post.link, status: post.status, sent: new Date().toISOString().slice(0, 10) });
   await writeFile('data/published.json', JSON.stringify(done, null, 2) + '\n');
+  if (post.status === 'publish') await openPublic(post.link);
   const line = `${post.status}: ${p.title} ${post.link} (${waiting.length - 1} still waiting)`;
   console.log(line);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, line + '\n');

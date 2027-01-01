@@ -24,7 +24,7 @@ SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 
 ## Drafts or live posts
 
-Posts arrive as **drafts**. To publish them straight away, add a variable `POST_STATUS` with the value `publish`.
+Posts are **published straight away**. To review them first, add a repository variable `POST_STATUS` with the value `draft`. To publish those drafts later, run the workflow with `publish-drafts`.
 
 ## Yoast or Rank Math
 

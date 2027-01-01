@@ -1,6 +1,6 @@
 # word-timezone.com blog
 
-One Markdown post a day in `posts/`. Pushing to `main` starts the GitHub Action, which sends the oldest waiting post to WordPress (a draft unless the `POST_STATUS` variable is `publish`).
+One Markdown post a day in `posts/`. Pushing to `main` starts the GitHub Action, which sends the oldest waiting post to WordPress (live straight away, unless the `POST_STATUS` variable is `draft`). Nobody reviews a post before readers see it, so leave out anything you could not confirm.
 
 ## Daily steps
 1. Take the first unchecked topic in `topics.md`. If none is left, add 10 new ones first.
@@ -10,6 +10,7 @@ One Markdown post a day in `posts/`. Pushing to `main` starts the GitHub Action,
 5. Write `posts/YYYY-MM-DD-slug.md` with today's date in Asia/Karachi.
 6. Run `npm ci` and `npm run validate`, then `npm run preview` and look at the image and HTML.
 7. Tick the topic, commit and push to `main`.
+8. Watch the Action run to the end and read its log, including the `visitor view` lines. Report any failure or warning.
 
 ## Facts that are easy to get wrong
 - The tz database printed by `npm run facts` must be 2026f or newer. An older one is wrong for the places below.

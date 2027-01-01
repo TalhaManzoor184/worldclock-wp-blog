@@ -1,6 +1,6 @@
 # Topic queue
 
-The first unchecked line is written next. Add your own ideas at the top.
+Approved by the owner on 2027-01-01. The first unchecked line is written next. Add your own ideas at the top.
 
 - [x] Daylight saving time 2027: dates for the US, UK, Europe and more (2027-01-01) | keyword: daylight saving time 2027
 - [ ] Vancouver and Seattle are no longer on the same time in winter: what changed | keyword: Vancouver and Seattle time difference

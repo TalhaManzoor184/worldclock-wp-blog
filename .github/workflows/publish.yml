@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'check = test the WordPress login only, send = send the next waiting post'
+        description: 'check = test the WordPress login only, send = send the next waiting post, publish-drafts = publish drafts sent earlier'
         type: choice
-        options: [check, send]
+        options: [check, send, publish-drafts]
         default: check
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       WP_URL: https://word-timezone.com/worldtimezone
       WP_USER: ${{ secrets.WP_USER }}
       WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
-      POST_STATUS: ${{ vars.POST_STATUS }}
+      POST_STATUS: ${{ vars.POST_STATUS || 'publish' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +42,9 @@ jobs:
       - run: npm run validate
       - if: inputs.mode == 'check'
         run: npm run check
-      - if: inputs.mode != 'check'
+      - if: inputs.mode == 'publish-drafts'
+        run: npm run publish-drafts
+      - if: inputs.mode != 'check' && inputs.mode != 'publish-drafts'
         run: npm run publish-post
       - name: Record what was sent
         if: inputs.mode != 'check'
