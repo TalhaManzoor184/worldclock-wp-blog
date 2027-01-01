@@ -1,0 +1,25 @@
+{
+  "name": "worldclock-wp-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Markdown blog posts for word-timezone.com, sent to WordPress by GitHub Actions",
+  "scripts": {
+    "validate": "node src/validate.js",
+    "preview": "node src/publish.js --preview",
+    "check": "node src/check.js",
+    "publish-post": "node src/publish.js",
+    "facts": "node scripts/facts.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "5.0.20",
+    "@fontsource/inter": "5.0.20",
+    "@resvg/resvg-js": "^2.6.2",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.5",
+    "satori": "^0.67.2"
+  }
+}

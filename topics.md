@@ -1,0 +1,45 @@
+# Topic queue
+
+The first unchecked line is written next. Add your own ideas at the top.
+
+- [x] Daylight saving time 2027: dates for the US, UK, Europe and more (2027-01-01) | keyword: daylight saving time 2027
+- [ ] Vancouver and Seattle are no longer on the same time in winter: what changed | keyword: Vancouver and Seattle time difference
+- [ ] Time difference between Pakistan and the US, by state, in winter and summer | keyword: Pakistan and USA time difference
+- [ ] What does GMT+5 mean, and which countries use it | keyword: GMT+5
+- [ ] How to add a second time zone in Google Calendar | keyword: add second time zone Google Calendar
+- [ ] How to add a second time zone in Outlook | keyword: add second time zone Outlook
+- [ ] Time difference between London and New York, and the weeks it changes | keyword: London New York time difference
+- [ ] Which Canadian provinces still change their clocks in 2027 | keyword: daylight saving time Canada 2027
+- [ ] Morocco is on GMT all year: what it means for Ramadan 2027, flights and calls | keyword: Morocco time zone
+- [ ] Working hours in Dubai and India: overlap and best meeting times | keyword: Dubai India time difference
+- [ ] When does Ramadan 2027 start: why the date differs by country | keyword: when does Ramadan 2027 start
+- [ ] What "end of day" means when your client is in another time zone | keyword: end of day time zone
+- [ ] Time difference between Saudi Arabia and Pakistan, India and Bangladesh | keyword: Saudi Arabia Pakistan time difference
+- [ ] How to read flight times: local departure, local arrival and +1 | keyword: flight arrival time local time
+- [ ] US spring forward 2027: what happens to calls with India and Pakistan on March 14 | keyword: spring forward 2027
+- [ ] Military time chart and how to read the 24-hour clock | keyword: military time chart
+- [ ] Why India is UTC+5:30 and Nepal is UTC+5:45 | keyword: half hour time zones
+- [ ] What is Zulu time | keyword: Zulu time
+- [ ] Time difference between the UK and India, in winter and summer | keyword: UK India time difference
+- [ ] The March gap: two weeks when US and Europe times are off by an hour | keyword: US Europe time difference March
+- [ ] Best time for a call between Australia and the UK | keyword: Australia UK time difference
+- [ ] Countries without daylight saving time | keyword: countries without daylight saving time
+- [ ] UK clocks go forward 2027: date, time and what to check | keyword: UK clocks go forward 2027
+- [ ] PST vs PDT vs PT: which one to write | keyword: PST vs PDT
+- [ ] CST can mean three different time zones | keyword: CST time zone
+- [ ] IST can mean India, Israel or Ireland | keyword: IST meaning
+- [ ] How freelancers can share working hours with clients abroad | keyword: working across time zones
+- [ ] Best time to host a webinar for the US and Europe | keyword: best time for webinar
+- [ ] Time zones in Australia, including the half-hour ones | keyword: Australia time zones
+- [ ] Why China has one time zone | keyword: China time zone
+- [ ] How the International Date Line works | keyword: International Date Line
+- [ ] First and last places to start a new day | keyword: first country to start a new day
+- [ ] Time zones for developers: store UTC, and when not to | keyword: store dates in UTC
+- [ ] How to fix the wrong time zone on Windows, Android and iPhone | keyword: wrong time zone on phone
+- [ ] Time difference between the Philippines and the US | keyword: Philippines US time difference
+- [ ] Time difference between Germany and India | keyword: Germany India time difference
+- [ ] Time zones in Brazil | keyword: Brazil time zones
+- [ ] Time zones in Russia | keyword: Russia time zones
+- [ ] How to rotate meeting times fairly in a global team | keyword: rotating meeting times
+- [ ] How to write a meeting time so nobody gets it wrong | keyword: how to write time zones
+- [ ] What time does the US stock market open in other countries | keyword: US stock market hours by time zone

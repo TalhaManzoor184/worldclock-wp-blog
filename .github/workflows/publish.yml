@@ -1,0 +1,56 @@
+name: Send post to WordPress
+
+on:
+  push:
+    branches: [main]
+    paths: ['posts/**']
+  schedule:
+    - cron: '23 8 * * *'   # 1:23 PM Pakistan time: sends one waiting post, if any
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = test the WordPress login only, send = send the next waiting post'
+        type: choice
+        options: [check, send]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wp-blog
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+      POST_STATUS: ${{ vars.POST_STATUS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - if: inputs.mode == 'check'
+        run: npm run check
+      - if: inputs.mode != 'check'
+        run: npm run publish-post
+      - name: Record what was sent
+        if: inputs.mode != 'check'
+        run: |
+          git config user.name "wtz-blog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/published.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record sent post"
+          git pull --rebase
+          git push
