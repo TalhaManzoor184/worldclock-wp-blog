@@ -4,17 +4,17 @@ Posts are Markdown files in `posts/`. GitHub Actions sends them to WordPress, on
 
 ## Setup (once)
 
-1. **Find your WordPress address.** It is the address before `/wp-admin`, for example `https://word-timezone.com/wp`. Opening `<address>/wp-json/` in a browser should show JSON.
-2. **Create a password for the bot.** WordPress > Users > Profile > Application Passwords. Use an Editor or Administrator account.
-3. **Add three values** in this repo: Settings > Secrets and variables > Actions.
+1. **Create a password for the bot.** WordPress > Users > Profile > Application Passwords. Use an Editor or Administrator account.
+2. **Add two secrets** in this repo: Settings > Secrets and variables > Actions > Secrets tab > New repository secret.
 
-   | Tab | Name | Value |
-   | --- | --- | --- |
-   | Variables | `WP_URL` | the address from step 1, with no slash at the end |
-   | Secrets | `WP_USER` | your WordPress username |
-   | Secrets | `WP_APP_PASSWORD` | the password from step 2 |
+   | Name | Value |
+   | --- | --- |
+   | `WP_USER` | your WordPress username |
+   | `WP_APP_PASSWORD` | the password from step 1 |
 
-4. **Test it.** Actions > Send post to WordPress > Run workflow > `check`. Then run it again with `send`.
+3. **Test it.** Actions > Send post to WordPress > Run workflow > `check`. Then run it again with `send`.
+
+The WordPress address (`https://word-timezone.com/worldtimezone`) is set in `.github/workflows/publish.yml`.
 
 If the check says 401, add this as the first line of `.htaccess` in the WordPress folder:
 
